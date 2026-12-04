@@ -3,6 +3,7 @@ import prisma from "../config/db.js";
 import bcrypt from "bcrypt"
 import crypto from "crypto"
 import { sendVerificationEmail } from "./nodemailer.service.js";
+import { refreshTokenGeneration,accessTokenGeneration , verifyRefreshToken } from "../utils/token functions.js";
 
 export const registerService = async (name ,username,email,password)=>{
     const otp = crypto.randomInt(100000,1000000).toString()
@@ -48,4 +49,27 @@ export const registerService = async (name ,username,email,password)=>{
     await sendVerificationEmail(email,name,otp)
     
 
+}
+
+export const otpService = async (userId,otp)=>{
+   const otpHash =  crypto.createHmac("sha256", process.env.OTP_SECRET).update(otp).digest("hex");
+   const otpdb = await prisma.otps.findFirst({where:{user_id:userId}})
+   if (!otpdb)
+    throw new AppError("otp not found",404)
+   const currentDate = new Date(Date.now())
+   if(currentDate>otpdb.expires_at|| otpdb.otp != otpHash)
+    throw new AppError("invalid otp",401)
+   try {
+    await prisma.users.update({where:{id:userId},data:{is_verified:true}})
+    await prisma.otps.delete({where:{user_id:userId}})
+   } catch (error) {
+    throw AppError("record does not found",404)
+   }
+   const session = await prisma.sessions.create({data:{user_id:userId,is_revoked:false}})
+   const refreshToken = refreshTokenGeneration(userId,session.id)
+   const refreshTokenHash = crypto.createHmac("sha256",process.env.REFRESH_HASH_KEY).update(refreshToken).digest("hex")
+   await prisma.sessions.update({where:{id:session.id},data:{refresh_token_hash:refreshTokenHash}})
+   const accessToken = accessTokenGeneration(userId)
+   return {refreshToken:refreshToken,accessToken:accessToken}
+   
 }

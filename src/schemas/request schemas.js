@@ -19,3 +19,7 @@ export const registerSchema = z.object({
         .min(8, "Password must be at least 8 characters")
         .max(128, "Password cannot exceed 128 characters"),
 });
+export const otpSchema = z.object({
+  userId: z.coerce.number().int().positive(),
+  otp: z.string().regex(/^\d{6}$/)
+});
