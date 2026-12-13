@@ -29,11 +29,13 @@ export type AggregateOtps = {
 export type OtpsAvgAggregateOutputType = {
   id: number | null
   user_id: number | null
+  attempts: number | null
 }
 
 export type OtpsSumAggregateOutputType = {
   id: number | null
   user_id: number | null
+  attempts: number | null
 }
 
 export type OtpsMinAggregateOutputType = {
@@ -41,6 +43,8 @@ export type OtpsMinAggregateOutputType = {
   user_id: number | null
   otp: string | null
   expires_at: Date | null
+  cool_down: Date | null
+  attempts: number | null
 }
 
 export type OtpsMaxAggregateOutputType = {
@@ -48,6 +52,8 @@ export type OtpsMaxAggregateOutputType = {
   user_id: number | null
   otp: string | null
   expires_at: Date | null
+  cool_down: Date | null
+  attempts: number | null
 }
 
 export type OtpsCountAggregateOutputType = {
@@ -55,6 +61,8 @@ export type OtpsCountAggregateOutputType = {
   user_id: number
   otp: number
   expires_at: number
+  cool_down: number
+  attempts: number
   _all: number
 }
 
@@ -62,11 +70,13 @@ export type OtpsCountAggregateOutputType = {
 export type OtpsAvgAggregateInputType = {
   id?: true
   user_id?: true
+  attempts?: true
 }
 
 export type OtpsSumAggregateInputType = {
   id?: true
   user_id?: true
+  attempts?: true
 }
 
 export type OtpsMinAggregateInputType = {
@@ -74,6 +84,8 @@ export type OtpsMinAggregateInputType = {
   user_id?: true
   otp?: true
   expires_at?: true
+  cool_down?: true
+  attempts?: true
 }
 
 export type OtpsMaxAggregateInputType = {
@@ -81,6 +93,8 @@ export type OtpsMaxAggregateInputType = {
   user_id?: true
   otp?: true
   expires_at?: true
+  cool_down?: true
+  attempts?: true
 }
 
 export type OtpsCountAggregateInputType = {
@@ -88,6 +102,8 @@ export type OtpsCountAggregateInputType = {
   user_id?: true
   otp?: true
   expires_at?: true
+  cool_down?: true
+  attempts?: true
   _all?: true
 }
 
@@ -182,6 +198,8 @@ export type OtpsGroupByOutputType = {
   user_id: number
   otp: string
   expires_at: Date
+  cool_down: Date
+  attempts: number
   _count: OtpsCountAggregateOutputType | null
   _avg: OtpsAvgAggregateOutputType | null
   _sum: OtpsSumAggregateOutputType | null
@@ -212,6 +230,8 @@ export type otpsWhereInput = {
   user_id?: Prisma.IntFilter<"otps"> | number
   otp?: Prisma.StringFilter<"otps"> | string
   expires_at?: Prisma.DateTimeFilter<"otps"> | Date | string
+  cool_down?: Prisma.DateTimeFilter<"otps"> | Date | string
+  attempts?: Prisma.IntFilter<"otps"> | number
   users?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
 }
 
@@ -220,6 +240,8 @@ export type otpsOrderByWithRelationInput = {
   user_id?: Prisma.SortOrder
   otp?: Prisma.SortOrder
   expires_at?: Prisma.SortOrder
+  cool_down?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
   users?: Prisma.usersOrderByWithRelationInput
 }
 
@@ -231,6 +253,8 @@ export type otpsWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.otpsWhereInput | Prisma.otpsWhereInput[]
   otp?: Prisma.StringFilter<"otps"> | string
   expires_at?: Prisma.DateTimeFilter<"otps"> | Date | string
+  cool_down?: Prisma.DateTimeFilter<"otps"> | Date | string
+  attempts?: Prisma.IntFilter<"otps"> | number
   users?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
 }, "id" | "user_id">
 
@@ -239,6 +263,8 @@ export type otpsOrderByWithAggregationInput = {
   user_id?: Prisma.SortOrder
   otp?: Prisma.SortOrder
   expires_at?: Prisma.SortOrder
+  cool_down?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
   _count?: Prisma.otpsCountOrderByAggregateInput
   _avg?: Prisma.otpsAvgOrderByAggregateInput
   _max?: Prisma.otpsMaxOrderByAggregateInput
@@ -254,11 +280,15 @@ export type otpsScalarWhereWithAggregatesInput = {
   user_id?: Prisma.IntWithAggregatesFilter<"otps"> | number
   otp?: Prisma.StringWithAggregatesFilter<"otps"> | string
   expires_at?: Prisma.DateTimeWithAggregatesFilter<"otps"> | Date | string
+  cool_down?: Prisma.DateTimeWithAggregatesFilter<"otps"> | Date | string
+  attempts?: Prisma.IntWithAggregatesFilter<"otps"> | number
 }
 
 export type otpsCreateInput = {
   otp: string
   expires_at: Date | string
+  cool_down?: Date | string
+  attempts?: number
   users: Prisma.usersCreateNestedOneWithoutOtpsInput
 }
 
@@ -267,11 +297,15 @@ export type otpsUncheckedCreateInput = {
   user_id: number
   otp: string
   expires_at: Date | string
+  cool_down?: Date | string
+  attempts?: number
 }
 
 export type otpsUpdateInput = {
   otp?: Prisma.StringFieldUpdateOperationsInput | string
   expires_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cool_down?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.usersUpdateOneRequiredWithoutOtpsNestedInput
 }
 
@@ -280,6 +314,8 @@ export type otpsUncheckedUpdateInput = {
   user_id?: Prisma.IntFieldUpdateOperationsInput | number
   otp?: Prisma.StringFieldUpdateOperationsInput | string
   expires_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cool_down?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type otpsCreateManyInput = {
@@ -287,11 +323,15 @@ export type otpsCreateManyInput = {
   user_id: number
   otp: string
   expires_at: Date | string
+  cool_down?: Date | string
+  attempts?: number
 }
 
 export type otpsUpdateManyMutationInput = {
   otp?: Prisma.StringFieldUpdateOperationsInput | string
   expires_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cool_down?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type otpsUncheckedUpdateManyInput = {
@@ -299,6 +339,8 @@ export type otpsUncheckedUpdateManyInput = {
   user_id?: Prisma.IntFieldUpdateOperationsInput | number
   otp?: Prisma.StringFieldUpdateOperationsInput | string
   expires_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cool_down?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type OtpsListRelationFilter = {
@@ -316,11 +358,14 @@ export type otpsCountOrderByAggregateInput = {
   user_id?: Prisma.SortOrder
   otp?: Prisma.SortOrder
   expires_at?: Prisma.SortOrder
+  cool_down?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
 }
 
 export type otpsAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
 }
 
 export type otpsMaxOrderByAggregateInput = {
@@ -328,6 +373,8 @@ export type otpsMaxOrderByAggregateInput = {
   user_id?: Prisma.SortOrder
   otp?: Prisma.SortOrder
   expires_at?: Prisma.SortOrder
+  cool_down?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
 }
 
 export type otpsMinOrderByAggregateInput = {
@@ -335,11 +382,14 @@ export type otpsMinOrderByAggregateInput = {
   user_id?: Prisma.SortOrder
   otp?: Prisma.SortOrder
   expires_at?: Prisma.SortOrder
+  cool_down?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
 }
 
 export type otpsSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
 }
 
 export type otpsCreateNestedManyWithoutUsersInput = {
@@ -391,12 +441,16 @@ export type DateTimeFieldUpdateOperationsInput = {
 export type otpsCreateWithoutUsersInput = {
   otp: string
   expires_at: Date | string
+  cool_down?: Date | string
+  attempts?: number
 }
 
 export type otpsUncheckedCreateWithoutUsersInput = {
   id?: number
   otp: string
   expires_at: Date | string
+  cool_down?: Date | string
+  attempts?: number
 }
 
 export type otpsCreateOrConnectWithoutUsersInput = {
@@ -433,29 +487,39 @@ export type otpsScalarWhereInput = {
   user_id?: Prisma.IntFilter<"otps"> | number
   otp?: Prisma.StringFilter<"otps"> | string
   expires_at?: Prisma.DateTimeFilter<"otps"> | Date | string
+  cool_down?: Prisma.DateTimeFilter<"otps"> | Date | string
+  attempts?: Prisma.IntFilter<"otps"> | number
 }
 
 export type otpsCreateManyUsersInput = {
   id?: number
   otp: string
   expires_at: Date | string
+  cool_down?: Date | string
+  attempts?: number
 }
 
 export type otpsUpdateWithoutUsersInput = {
   otp?: Prisma.StringFieldUpdateOperationsInput | string
   expires_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cool_down?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type otpsUncheckedUpdateWithoutUsersInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   otp?: Prisma.StringFieldUpdateOperationsInput | string
   expires_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cool_down?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type otpsUncheckedUpdateManyWithoutUsersInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   otp?: Prisma.StringFieldUpdateOperationsInput | string
   expires_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cool_down?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -465,6 +529,8 @@ export type otpsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   user_id?: boolean
   otp?: boolean
   expires_at?: boolean
+  cool_down?: boolean
+  attempts?: boolean
   users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["otps"]>
 
@@ -473,6 +539,8 @@ export type otpsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   user_id?: boolean
   otp?: boolean
   expires_at?: boolean
+  cool_down?: boolean
+  attempts?: boolean
   users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["otps"]>
 
@@ -481,6 +549,8 @@ export type otpsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   user_id?: boolean
   otp?: boolean
   expires_at?: boolean
+  cool_down?: boolean
+  attempts?: boolean
   users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["otps"]>
 
@@ -489,9 +559,11 @@ export type otpsSelectScalar = {
   user_id?: boolean
   otp?: boolean
   expires_at?: boolean
+  cool_down?: boolean
+  attempts?: boolean
 }
 
-export type otpsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user_id" | "otp" | "expires_at", ExtArgs["result"]["otps"]>
+export type otpsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user_id" | "otp" | "expires_at" | "cool_down" | "attempts", ExtArgs["result"]["otps"]>
 export type otpsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
 }
@@ -512,6 +584,8 @@ export type $otpsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     user_id: number
     otp: string
     expires_at: Date
+    cool_down: Date
+    attempts: number
   }, ExtArgs["result"]["otps"]>
   composites: {}
 }
@@ -940,6 +1014,8 @@ export interface otpsFieldRefs {
   readonly user_id: Prisma.FieldRef<"otps", 'Int'>
   readonly otp: Prisma.FieldRef<"otps", 'String'>
   readonly expires_at: Prisma.FieldRef<"otps", 'DateTime'>
+  readonly cool_down: Prisma.FieldRef<"otps", 'DateTime'>
+  readonly attempts: Prisma.FieldRef<"otps", 'Int'>
 }
     
 

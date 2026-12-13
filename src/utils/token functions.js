@@ -6,8 +6,8 @@ export const refreshTokenGeneration = (userId,sessionId)=>{
     })
 }
 
-export const accessTokenGeneration = (userId)=>{
-   return jwt.sign({userId},process.env.ACCESS_TOKEN_KEY,{
+export const accessTokenGeneration = (userId,sessionId)=>{
+   return jwt.sign({userId,sessionId},process.env.ACCESS_TOKEN_KEY,{
         "expiresIn":"15m"
     })
 }

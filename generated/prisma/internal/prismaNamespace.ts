@@ -778,7 +778,9 @@ export const OtpsScalarFieldEnum = {
   id: 'id',
   user_id: 'user_id',
   otp: 'otp',
-  expires_at: 'expires_at'
+  expires_at: 'expires_at',
+  cool_down: 'cool_down',
+  attempts: 'attempts'
 } as const
 
 export type OtpsScalarFieldEnum = (typeof OtpsScalarFieldEnum)[keyof typeof OtpsScalarFieldEnum]

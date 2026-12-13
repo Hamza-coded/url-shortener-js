@@ -23,3 +23,29 @@ export const otpSchema = z.object({
   userId: z.coerce.number().int().positive(),
   otp: z.string().regex(/^\d{6}$/)
 });
+
+export const loginSchema = z.object({
+    usernameOrEmail : z
+        .string({ message: "must be string" })
+        .min(3, "must be at least 3 characters")
+        .max(50, "cannot exceed 50 characters"),
+
+        password: z
+        .string({ message: "Password must be a string" })
+        .min(8, "Password must be at least 8 characters")
+        .max(128, "Password cannot exceed 128 characters"),
+})
+
+export const changePasswordSchema = z.object({
+        oldPassword: z
+        .string({ message: "Password must be a string" })
+        .min(8, "Password must be at least 8 characters")
+        .max(128, "Password cannot exceed 128 characters"),
+
+        newPassword: z
+        .string({ message: "Password must be a string" })
+        .min(8, "Password must be at least 8 characters")
+        .max(128, "Password cannot exceed 128 characters"),
+})
+
+
